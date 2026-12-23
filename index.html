@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Xinyu Lei (雷新宇) - Ph.D. Student in Cyberspace Security at Institute for Advanced Study, Tsinghua University (IASTU)"
+  />
+  <title>Xinyu Lei (雷新宇) · Tsinghua IAS</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./data.js"></script>
+  <script>
+    // 首屏无闪烁初始化深浅色主题与语言
+    (function () {
+      var cfg = (window.SITE_DATA && window.SITE_DATA.settings) || {};
+      var savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem("ias_homepage_theme");
+      } catch (e) {}
+      var theme = savedTheme || cfg.defaultTheme || "dark";
+      if (theme === "auto") {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+  <!-- 柔和背景氛围光与细微网格，赋予毛玻璃真实折射质感 -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--1"></div>
+    <div class="ambient-orb ambient-orb--2"></div>
+    <div class="ambient-orb ambient-orb--3"></div>
+  </div>
+
+  <!-- 悬浮毛玻璃导航栏 -->
+  <header class="navbar-wrap">
+    <nav class="navbar" aria-label="Primary Navigation">
+      <a href="#top" class="nav-brand">
+        <span class="nav-brand-dot" aria-hidden="true"></span>
+        <span id="nav-name">Xinyu Lei</span>
+        <span class="nav-brand-sub">IASTU</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about" class="active" data-i18n="navAbout">About</a></li>
+        <li><a href="#news" data-i18n="navNews">News</a></li>
+        <li><a href="#publications" data-i18n="navPubs">Publications</a></li>
+        <li><a href="#education" data-i18n="navEduHonors">Education &amp; Honors</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <button
+          type="button"
+          class="control-btn"
+          id="lang-toggle"
+          aria-label="Switch Language"
+          title="切换中英文 / Switch Language"
+        >
+          <span id="lang-toggle-label">中文</span>
+        </button>
+        <button
+          type="button"
+          class="control-btn control-btn--icon"
+          id="theme-toggle"
+          aria-label="Toggle Dark/Light Mode"
+          title="切换深浅色模式 / Toggle Theme"
+        ></button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 主体内容区 -->
+  <main class="container" id="top">
+    <!-- Hero: 左侧学者名片 + 右侧个人简介与研究方向卡片 -->
+    <section class="hero-grid" id="about">
+      <aside class="glass-card profile-card" id="profile-card"></aside>
+
+      <div class="hero-right">
+        <article class="glass-card bio-card" id="bio-card"></article>
+        <div class="interests-grid" id="interests-grid"></div>
+      </div>
+    </section>
+
+    <!-- News 最新动态 -->
+    <section class="section-block" id="news">
+      <div class="section-header">
+        <h2 class="section-title" id="news-heading"></h2>
+      </div>
+      <div class="glass-card news-card">
+        <ul class="news-list" id="news-list"></ul>
+      </div>
+    </section>
+
+    <!-- Publications 学术论文 -->
+    <section class="section-block" id="publications">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" id="pubs-heading"></h2>
+          <div class="section-subtitle" id="pubs-note"></div>
+        </div>
+        <div class="filter-bar" id="pub-filters" role="tablist" aria-label="Filter publications"></div>
+      </div>
+      <div class="pub-list" id="pub-list"></div>
+    </section>
+
+    <!-- Education & Honors 教育背景与荣誉奖项（对称双栏毛玻璃卡片） -->
+    <section class="two-col-grid" id="education">
+      <div class="glass-card panel-card">
+        <h2 class="panel-card-title" id="edu-heading"></h2>
+        <div class="timeline" id="edu-timeline"></div>
+      </div>
+
+      <div class="glass-card panel-card" id="honors">
+        <h2 class="panel-card-title" id="honors-heading"></h2>
+        <ul class="compact-list" id="honors-list"></ul>
+      </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="site-footer" id="site-footer"></footer>
+  </main>
+
+  <!-- BibTeX 引用毛玻璃弹窗 -->
+  <div class="modal-backdrop" id="bibtex-modal" role="dialog" aria-modal="true" aria-labelledby="bibtex-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="bibtex-title">BibTeX Citation</h3>
+        <button type="button" class="control-btn" id="bibtex-close">ESC</button>
+      </div>
+      <pre class="modal-pre" id="bibtex-content"></pre>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" id="bibtex-copy"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
